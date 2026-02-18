@@ -31,6 +31,134 @@
     return a + (b - a) * t;
   }
 
+  // Weekly letters: edit this array to change text over time
+  const weeklyLetters = [
+    {
+      greeting: 'Dear Jojo,',
+      body: [
+        'I wanted to send you something warm—like a field of sunflowers on a late summer afternoon. So here it is: this little corner of the internet, just for you.',
+        'Whenever you need a reminder that you are cared for, come back here. The sunflowers will be waiting, and so will this letter.',
+        'You deserve all the warmth and light, even on the days when you cannot feel it yourself.'
+      ],
+      closing: 'With warmth and sunflowers,',
+      signature: 'With all the sunshine in the world'
+    },
+    {
+      greeting: 'Hey sunshine,',
+      body: [
+        'Some days feel a little heavier, like clouds drifting in front of the sun. Even then, you are still the same bright, gentle soul underneath.',
+        'You have this soft kind of strength—the kind that keeps showing up, keeps caring, keeps loving, even when you are tired.',
+        'If all you did today was breathe and exist, that was already enough.'
+      ],
+      closing: 'Still cheering for you, always,',
+      signature: 'Someone who is very proud of you'
+    },
+    {
+      greeting: 'My favourite sunflower,',
+      body: [
+        'Like a sunflower, you keep turning toward the little bits of light you can find: a song, a message, a small act of kindness.',
+        'You may not notice it, but you have already grown through so much that once felt impossible. Future-you is quietly thanking you for not giving up.',
+        'Please remember: you do not have to shine for anyone. You are allowed to simply be, and that is already beautiful.'
+      ],
+      closing: 'With gentle sunshine and soft hugs,',
+      signature: 'The person who made this little field for you'
+    }
+  ];
+
+  // Active source for letters: starts as the built-in array but can be
+  // replaced by data loaded from JSON/CSV (e.g. exported from Excel/Word).
+  let activeLetters = weeklyLetters.slice();
+
+  function getWeeklyIndex() {
+    // Anchor week to a Sunday so it changes every Sunday.
+    // This is a fixed Sunday you can adjust if you like.
+    const anchor = new Date('2026-01-04T00:00:00'); // Sunday
+    const now = new Date();
+    const diffMs = now.getTime() - anchor.getTime();
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const week = Math.max(0, Math.floor(diffDays / 7));
+    return week;
+  }
+
+  function applyWeeklyLetter() {
+    const bodyEl = document.querySelector('.letter-body');
+    if (!bodyEl) return;
+
+    const weekIndex = getWeeklyIndex();
+
+    let letterData;
+
+    // Case 1: external letters loaded (from JSON/CSV)
+    if (activeLetters !== weeklyLetters && activeLetters.length) {
+      if (weekIndex < activeLetters.length) {
+        // Use the Excel/Word-provided letter for this Sunday
+        letterData = activeLetters[weekIndex];
+      } else {
+        // No new row for this Sunday → fall back to built-in weekly letters
+        const extraIndex = (weekIndex - activeLetters.length) % weeklyLetters.length;
+        letterData = weeklyLetters[extraIndex];
+      }
+    } else {
+      // Case 2: only built-in letters available
+      const base = activeLetters.length ? activeLetters : weeklyLetters;
+      const idx = base.length ? (weekIndex % base.length) : 0;
+      letterData = base[idx] || weeklyLetters[0];
+    }
+
+    bodyEl.innerHTML = '';
+
+    const greetingP = document.createElement('p');
+    greetingP.className = 'greeting';
+    greetingP.textContent = letterData.greeting;
+    bodyEl.appendChild(greetingP);
+
+    letterData.body.forEach(function (text, i) {
+      const p = document.createElement('p');
+      if (i === 0) p.className = 'letter-first';
+      p.textContent = text;
+      bodyEl.appendChild(p);
+    });
+
+    const closingP = document.createElement('p');
+    closingP.className = 'closing';
+    closingP.textContent = letterData.closing;
+    bodyEl.appendChild(closingP);
+
+    const orn = document.createElement('div');
+    orn.className = 'orn';
+    orn.textContent = '· · · ✦ · · ·';
+    bodyEl.appendChild(orn);
+
+    const sigWrap = document.createElement('div');
+    sigWrap.className = 'signature-wrap';
+
+    const sigLines = document.createElement('div');
+    sigLines.className = 'sig-lines';
+
+    const leftLine = document.createElement('span');
+    leftLine.className = 'sig-line';
+    const sunSpan = document.createElement('span');
+    sunSpan.className = 'sig-sun';
+    sunSpan.setAttribute('aria-hidden', 'true');
+    sunSpan.textContent = '🌻';
+    const rightLine = document.createElement('span');
+    rightLine.className = 'sig-line';
+
+    sigLines.appendChild(leftLine);
+    sigLines.appendChild(sunSpan);
+    sigLines.appendChild(rightLine);
+
+    const sigBtn = document.createElement('button');
+    sigBtn.type = 'button';
+    sigBtn.className = 'signature';
+    sigBtn.id = 'signature';
+    sigBtn.textContent = letterData.signature;
+
+    sigWrap.appendChild(sigLines);
+    sigWrap.appendChild(sigBtn);
+    bodyEl.appendChild(sigWrap);
+  }
+
   function setLetterDate() {
     if (!letterDateEl) return;
     const now = new Date();
@@ -56,6 +184,8 @@
       letter.classList.remove('hidden');
       letter.setAttribute('tabindex', '-1');
       letter.focus({ preventScroll: true });
+      applyWeeklyLetter();
+      attachSignatureSecret();
       setLetterDate();
       animateLetterParagraphs();
       setTimeout(startLetterTilt, 900);
@@ -285,14 +415,80 @@
   }
 
   var signatureClicks = 0;
-  if (signature && secretMessage) {
-    signature.addEventListener('click', function () {
+  function attachSignatureSecret() {
+    var sig = document.getElementById('signature');
+    if (!sig || !secretMessage) return;
+    sig.addEventListener('click', function () {
       signatureClicks++;
       if (signatureClicks >= 3) {
         secretMessage.classList.remove('hidden');
       }
     });
   }
+  attachSignatureSecret();
+
+  // Try to load letters from an external file so non‑developers can
+  // update letters via Excel/Word exports.
+  // Priority: letters.json (array of objects), then letters.csv (simple CSV).
+  (function loadExternalLetters() {
+    // Helper to validate letter objects
+    function isValidLetter(obj) {
+      return obj && typeof obj === 'object' &&
+        typeof obj.greeting === 'string' &&
+        Array.isArray(obj.body) &&
+        typeof obj.closing === 'string' &&
+        typeof obj.signature === 'string';
+    }
+
+    // JSON first (best option – easy to generate from many tools)
+    fetch('letters.json', { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('no letters.json');
+      return res.json();
+    }).then(function (data) {
+      if (Array.isArray(data)) {
+        var cleaned = data.filter(isValidLetter);
+        if (cleaned.length) {
+          activeLetters = cleaned;
+        }
+      }
+    }).catch(function () {
+      // Fallback: simple CSV at /letters.csv
+      fetch('letters.csv', { cache: 'no-store' }).then(function (res) {
+        if (!res.ok) return;
+        return res.text();
+      }).then(function (text) {
+        if (!text) return;
+        // Expect header: greeting,body1,body2,body3,closing,signature
+        var lines = text.split(/\r?\n/).filter(function (l) { return l.trim().length; });
+        if (lines.length <= 1) return;
+        var header = lines[0].split(',');
+        var letters = [];
+        for (var i = 1; i < lines.length; i++) {
+          var cols = lines[i].split(',');
+          if (!cols.length) continue;
+          var greeting = cols[0] || 'Dear you,';
+          var bodyParts = cols.slice(1, cols.length - 2).filter(function (s) { return s && s.trim().length; });
+          if (!bodyParts.length) continue;
+          var closing = cols[cols.length - 2] || 'With warmth and sunflowers,';
+          var signature = cols[cols.length - 1] || 'With all the sunshine in the world';
+          var letter = {
+            greeting: greeting,
+            body: bodyParts,
+            closing: closing,
+            signature: signature
+          };
+          if (isValidLetter(letter)) {
+            letters.push(letter);
+          }
+        }
+        if (letters.length) {
+          activeLetters = letters;
+        }
+      }).catch(function () {
+        // If everything fails, stay with built‑in weeklyLetters.
+      });
+    });
+  })();
 
   document.querySelectorAll('.word-magic[data-word]').forEach(function (word) {
     word.addEventListener('mouseenter', function (e) {
