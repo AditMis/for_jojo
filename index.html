@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Letter for You — Sunflower</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+Infant:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@500;600&family=Pinyon+Script&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="body">
+  <!-- Loader (from sunflower-ultimate) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-bg"></div>
+    <p class="loader-text" id="loaderText">A letter is waiting for you…</p>
+  </div>
+
+  <!-- Sunflower cursor (from sunflower-ultimate) -->
+  <div class="cursor-sunflower" id="cursorSunflower" aria-hidden="true">🌻</div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="sky">
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+    <div class="bokeh bokeh-4"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="sun-glow"></div>
+  </div>
+
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <div class="butterfly-wrap" aria-hidden="true">
+    <div class="butterfly b1"><span class="wing left"></span><span class="wing right"></span></div>
+    <div class="butterfly b2"><span class="wing left"></span><span class="wing right"></span></div>
+  </div>
+
+  <div class="sunflowers-bg" id="sunflowersBg" aria-hidden="true">
+    <canvas class="sunflowers-canvas" id="sunflowersCanvas"></canvas>
+    <div class="sunflower-wrap s1" data-sunflower data-index="0" data-x="0.05" data-y="0.18"></div>
+    <div class="sunflower-wrap s2" data-sunflower data-index="1" data-x="0.22" data-y="0.10"></div>
+    <div class="sunflower-wrap s3" data-sunflower data-index="2" data-x="0.82" data-y="0.14"></div>
+    <div class="sunflower-wrap s4" data-sunflower data-index="3" data-x="0.96" data-y="0.22"></div>
+    <div class="sunflower-wrap s5" data-sunflower data-index="4" data-x="0.50" data-y="0.06"></div>
+    <div class="sunflower-wrap s6" data-sunflower data-index="5" data-x="0.12" data-y="0.82"></div>
+    <div class="sunflower-wrap s7" data-sunflower data-index="6" data-x="0.88" data-y="0.88"></div>
+    <div class="leaf leaf-1"></div>
+    <div class="leaf leaf-2"></div>
+    <div class="leaf leaf-3"></div>
+  </div>
+
+  <main class="letter-wrap">
+    <div class="open-letter-outer" id="openLetterOuter">
+      <div class="open-letter-card">
+        <div class="open-card-top">
+          <span class="open-card-to">To: JOY</span>
+          <span class="open-card-sun" aria-hidden="true">🌻</span>
+        </div>
+        <div class="open-card-middle">
+          <p class="open-card-line">There is a little letter</p>
+          <p class="open-card-line">full of warmth and love waiting for you.</p>
+        </div>
+        <div class="open-card-bottom">
+          <button type="button" class="open-letter-btn" id="openLetter" aria-label="Open the letter">
+            <span class="btn-sun" aria-hidden="true">✉️</span>
+            <span class="btn-text">Open when you feel low</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <article class="letter hidden" id="letter">
+      <div class="letter-paper" id="letterPaper">
+        <span class="paper-curl" aria-hidden="true"></span>
+        <header class="letter-header">
+          <span class="letter-date" id="letterDate"></span>
+          <h1 class="letter-title">A little sunshine for you</h1>
+        </header>
+
+        <div class="letter-body">
+          <p class="greeting">Dear Jojo,</p>
+          <p class="letter-first">
+            I wanted to send you something warm—like a field of <span class="word-magic" data-word>sunflowers</span> on a late summer afternoon.
+            So here it is: this little corner of the internet, just for you.
+          </p>
+          <p>
+            Whenever you need a reminder that you're <span class="word-magic" data-word>cared for</span>, come back here.
+            The sunflowers will be waiting, and so will this letter.
+          </p>
+          <p>
+            You deserve all the <span class="word-magic" data-word>warmth</span> and light. Don't forget it.
+          </p>
+          <p class="closing">With warmth and sunflowers,</p>
+          <div class="orn">· · · ✦ · · ·</div>
+          <div class="signature-wrap">
+            <div class="sig-lines">
+              <span class="sig-line"></span>
+              <span class="sig-sun" aria-hidden="true">🌻</span>
+              <span class="sig-line"></span>
+            </div>
+            <button type="button" class="signature" id="signature">With all the sunshine in the world</button>
+          </div>
+        </div>
+
+        <div class="secret-message hidden" id="secretMessage" aria-live="polite">
+          You found the secret. You are loved. ♡
+        </div>
+
+        <footer class="letter-footer">
+          <button type="button" class="action-btn send-sunshine-btn" id="sendSunshineBtn">Send a ray of sunshine</button>
+          <button type="button" class="replay-btn" id="replayBtn">Watch the letter again</button>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <!-- Little field of kind words -->
+  <section class="petals-section" aria-label="Little field of kind words">
+    <div class="petals-inner">
+      <h2 class="petals-title">Three little petals for you</h2>
+      <div class="petals-grid">
+        <article class="petal-card">
+          <div class="petal-front">You are<br><strong>enough</strong></div>
+          <div class="petal-back">
+            In every version of you — loud or quiet, certain or unsure — you are already more than enough.
+          </div>
+        </article>
+        <article class="petal-card">
+          <div class="petal-front">You are<br><strong>loved</strong></div>
+          <div class="petal-back">
+            Even on days when you cannot feel it, there are hearts that light up just because you exist.
+          </div>
+        </article>
+        <article class="petal-card">
+          <div class="petal-front">You are<br><strong>growing</strong></div>
+          <div class="petal-back">
+            Every small step forward counts. Sunflowers do not bloom in a day — and neither do we.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="sunshine-overlay hidden" id="sunshineOverlay" aria-hidden="true">
+    <p class="sunshine-text">You are the sunshine.</p>
+  </div>
+
+  <!-- Golden ticker (from sunflower-ultimate) -->
+  <div class="ticker" id="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span>You Are Loved</span><span>You Are Seen</span><span>You Are Golden</span>
+      <span>Keep Blooming</span><span>Face the Sun</span><span>Stay Radiant</span>
+      <span>You Bring Light</span><span>Never Dim</span><span>You Are Enough</span>
+      <span>You Are Loved</span><span>You Are Seen</span><span>You Are Golden</span>
+      <span>Keep Blooming</span><span>Face the Sun</span><span>Stay Radiant</span>
+      <span>You Bring Light</span><span>Never Dim</span><span>You Are Enough</span>
+    </div>
+  </div>
+
+  <div class="sparkle" id="sparkle" aria-hidden="true"></div>
+  <div class="burst-container" id="burstContainer" aria-hidden="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
