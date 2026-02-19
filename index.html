@@ -101,12 +101,27 @@
           </div>
         </div>
 
+        <!-- Mood selector (feeling-aware extra paragraph) -->
+        <div class="mood-wrap" id="moodWrap">
+          <p class="mood-title">How is your heart feeling today?</p>
+          <div class="mood-buttons">
+            <button type="button" class="mood-btn" data-mood="tired">A little tired</button>
+            <button type="button" class="mood-btn" data-mood="anxious">A bit anxious</button>
+            <button type="button" class="mood-btn" data-mood="lonely">Lonely</button>
+            <button type="button" class="mood-btn" data-mood="proud">Quietly proud</button>
+          </div>
+          <p class="mood-message" id="moodMessage"></p>
+        </div>
+
+        <p class="daily-extra" id="dailyExtra"></p>
+
         <div class="secret-message hidden" id="secretMessage" aria-live="polite">
           You found the secret. You are loved. ♡
         </div>
 
         <footer class="letter-footer">
           <button type="button" class="action-btn send-sunshine-btn" id="sendSunshineBtn">Send a ray of sunshine</button>
+          <button type="button" class="action-btn" id="copySunshineBtn">Copy a little sunshine</button>
           <button type="button" class="replay-btn" id="replayBtn">Watch the letter again</button>
         </footer>
       </div>
@@ -139,6 +154,48 @@
       </div>
     </div>
   </section>
+
+  <!-- Little memory jar: tiny good things -->
+  <section class="memory-jar" id="memoryJar" aria-label="Little memory jar">
+    <div class="memory-inner">
+      <h2 class="memory-title">A tiny jar of good moments</h2>
+      <p class="memory-intro">
+        Whenever something soft or kind happens, drop it here. On heavy days, you can come back and read what you’ve already survived and created.
+      </p>
+
+      <div
+        class="memory-jar-visual"
+        id="memoryJarVisual"
+        role="button"
+        tabindex="0"
+        aria-label="Tap to pull a memory from the jar"
+      >
+        <div class="memory-jar-lid"></div>
+        <div class="memory-jar-glass"></div>
+        <div class="memory-jar-glow"></div>
+      </div>
+
+      <div class="memory-random" id="memoryRandom">
+        <div class="memory-random-label">A memory from your jar</div>
+        <p class="memory-random-text" id="memoryRandomText"></p>
+        <p class="memory-random-date" id="memoryRandomDate"></p>
+      </div>
+
+      <form class="memory-form" id="memoryForm">
+        <input
+          type="text"
+          id="memoryInput"
+          class="memory-input"
+          placeholder="Write one small good thing from today…"
+          autocomplete="off"
+        />
+        <button type="submit" class="memory-add-btn">Add to jar</button>
+      </form>
+      <ul class="memory-list" id="memoryList" aria-live="polite"></ul>
+    </div>
+  </section>
+
+  <p class="little-compliment" id="littleCompliment"></p>
 
   <div class="sunshine-overlay hidden" id="sunshineOverlay" aria-hidden="true">
     <p class="sunshine-text">You are the sunshine.</p>

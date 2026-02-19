@@ -885,6 +885,16 @@ body.time-evening .sky { filter: brightness(0.98) saturate(1.1); }
   color: var(--ink-soft);
 }
 
+.daily-extra {
+  margin-top: 0.75rem;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.9rem;
+  color: var(--warm-brown-light);
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(255, 243, 205, 0.9), rgba(253, 243, 220, 0.9));
+}
+
 .signature-wrap {
   margin-top: 1rem;
   text-align: center;
@@ -976,6 +986,19 @@ body.time-evening .sky { filter: brightness(0.98) saturate(1.1); }
   flex-wrap: wrap;
   gap: 0.75rem;
   justify-content: center;
+}
+
+.little-compliment {
+  max-width: 620px;
+  margin: 0.5rem auto 3rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-family: "Cormorant Infant", serif;
+  font-size: 1rem;
+  color: var(--warm-brown);
+  background: linear-gradient(135deg, rgba(255, 249, 225, 0.95), rgba(255, 237, 203, 0.9));
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(107, 83, 68, 0.12);
 }
 
 .action-btn {
@@ -1136,6 +1159,237 @@ body.time-evening .sky { filter: brightness(0.98) saturate(1.1); }
 @keyframes ticker {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+
+/* ----- Mood selector ----- */
+.mood-wrap {
+  margin-top: 1.5rem;
+  padding: 1rem 0.75rem 0.5rem;
+  border-top: 1px dashed rgba(107, 83, 68, 0.2);
+}
+
+.mood-title {
+  margin: 0 0 0.5rem;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.9rem;
+  color: var(--warm-brown-light);
+}
+
+.mood-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.mood-btn {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 161, 27, 0.5);
+  background: rgba(255, 248, 224, 0.8);
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--warm-brown);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mood-btn:hover {
+  background: rgba(255, 239, 205, 0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(107, 83, 68, 0.16);
+}
+
+.mood-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--paper);
+  box-shadow: 0 4px 12px rgba(228, 161, 27, 0.45);
+}
+
+.mood-message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* ----- Memory jar ----- */
+.memory-jar {
+  padding: 2.5rem 1.5rem 1.5rem;
+  background: radial-gradient(circle at top, rgba(255, 246, 220, 0.9) 0%, rgba(254, 249, 240, 1) 55%);
+}
+
+.memory-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.memory-title {
+  font-family: "Cormorant Infant", serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  margin: 0 0 0.75rem;
+  color: var(--warm-brown);
+}
+
+.memory-intro {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.memory-jar-visual {
+  position: relative;
+  width: 120px;
+  height: 160px;
+  margin: 0.5rem auto 1.2rem;
+  cursor: pointer;
+}
+
+.memory-jar-glass {
+  position: absolute;
+  left: 50%;
+  top: 26px;
+  width: 80px;
+  height: 110px;
+  transform: translateX(-50%);
+  border-radius: 24px 24px 18px 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 245, 210, 0.9));
+  box-shadow:
+    0 8px 20px rgba(107, 83, 68, 0.2),
+    0 0 0 1px rgba(232, 220, 200, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+
+.memory-jar-lid {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 70px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #e8dcc8, #d2c0a2);
+  box-shadow: 0 3px 6px rgba(107, 83, 68, 0.3);
+}
+
+.memory-jar-glow {
+  position: absolute;
+  left: 50%;
+  top: 40px;
+  width: 70px;
+  height: 90px;
+  transform: translateX(-50%);
+  border-radius: 22px;
+  background: radial-gradient(circle at top, rgba(255, 213, 120, 0.45), transparent 70%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.memory-jar-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  opacity: 0.6;
+  transform: translateY(14px) scale(0.9);
+  filter: blur(4px);
+}
+
+.memory-jar-visual.active .memory-jar-glow {
+  animation: jarPulse 0.6s ease-out;
+}
+
+@keyframes jarPulse {
+  0%   { transform: translateX(-50%) scale(1); opacity: 0.8; }
+  50%  { transform: translateX(-50%) scale(1.08); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+}
+
+.memory-random {
+  max-width: 520px;
+  margin: 0 auto 1rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.memory-random.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.memory-random-label {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--warm-brown-light);
+  margin-bottom: 0.25rem;
+}
+
+.memory-random-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.memory-random-date {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  color: var(--warm-brown-light);
+  font-style: italic;
+}
+
+.memory-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.memory-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(107, 83, 68, 0.25);
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.9rem;
+}
+
+.memory-add-btn {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--paper);
+  box-shadow: 0 4px 12px rgba(228, 161, 27, 0.4);
+  white-space: nowrap;
+}
+
+.memory-add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(228, 161, 27, 0.5);
+}
+
+.memory-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: none;
+}
+
+.memory-item {
+  padding: 0.4rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px dashed rgba(228, 161, 27, 0.4);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
 }
 
 /* ----- Burst petals (on open) ----- */

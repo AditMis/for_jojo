@@ -21,11 +21,24 @@
   const sparkle = document.getElementById('sparkle');
   const sunflowersBg = document.getElementById('sunflowersBg');
   const body = document.getElementById('body');
+  const dailyExtraEl = document.getElementById('dailyExtra');
+  const moodWrap = document.getElementById('moodWrap');
+  const moodMessageEl = document.getElementById('moodMessage');
+  const complimentEl = document.getElementById('littleCompliment');
+  const memoryForm = document.getElementById('memoryForm');
+  const memoryInput = document.getElementById('memoryInput');
+  const memoryList = document.getElementById('memoryList');
+  const memoryJarVisual = document.getElementById('memoryJarVisual');
+  const memoryRandom = document.getElementById('memoryRandom');
+  const memoryRandomText = document.getElementById('memoryRandomText');
+  const memoryRandomDate = document.getElementById('memoryRandomDate');
+  const copySunshineBtn = document.getElementById('copySunshineBtn');
 
   var mx = window.innerWidth / 2;
   var my = window.innerHeight / 2;
   var TRAIL_LEN = 6;
   var trail = [];
+  var memories = [];
 
   function lerp(a, b, t) {
     return a + (b - a) * t;
@@ -166,6 +179,21 @@
     letterDateEl.textContent = now.toLocaleDateString('en-US', options);
   }
 
+  function setDailyExtra() {
+    if (!dailyExtraEl) return;
+    const lines = [
+      'Today is already softer because you are in it.',
+      'You have made it through 100% of your hard days so far.',
+      'Somewhere, someone is quietly grateful that you exist.',
+      'You are allowed to rest without earning it.',
+      'Tiny steps still count as progress.',
+      'Your feelings are real, and they matter here.',
+      'The world is a little kinder with you in it.'
+    ];
+    const idx = new Date().getDay() % lines.length;
+    dailyExtraEl.textContent = lines[idx];
+  }
+
   function setTimeOfDay() {
     if (!body) return;
     const h = new Date().getHours();
@@ -187,6 +215,7 @@
       applyWeeklyLetter();
       attachSignatureSecret();
       setLetterDate();
+      setDailyExtra();
       animateLetterParagraphs();
       setTimeout(startLetterTilt, 900);
     }, 400);
@@ -389,6 +418,18 @@
       setTimeout(function () {
         wrap.classList.remove('bloom');
       }, 600);
+
+      if (complimentEl) {
+        var notes = [
+          'Somewhere, a sunflower would choose to face you.',
+          'You are softer and stronger than you realise.',
+          'If kindness were a colour, you would be golden.',
+          'The world is quietly brighter because you are in it.',
+          'Even when you cannot see it, you are still growing.'
+        ];
+        var pick = notes[Math.floor(Math.random() * notes.length)];
+        complimentEl.textContent = pick;
+      }
     });
   });
 
@@ -411,6 +452,179 @@
       setTimeout(function () {
         sunshineOverlay.classList.add('hidden');
       }, 2500);
+    });
+  }
+
+  if (moodWrap && moodMessageEl) {
+    var moods = {
+      tired: [
+        'If all you managed today was to keep breathing, that was already more than enough. You do not have to turn every day into a masterpiece.',
+        'Your body is allowed to be tired; your worth is not measured in how much you can carry at once.',
+        'Rest is not you giving up. Rest is you quietly choosing to stay.',
+        'Even when you slow down, the people who truly love you are still right here.'
+      ],
+      anxious: [
+        'It is okay if your thoughts are a little loud right now. You are not your worries; you are the gentle one walking through them.',
+        'You do not have to believe every scary story your mind tells you. You are allowed to pause and breathe.',
+        'Right now, in this exact moment, you are safe enough to breathe in and out, one soft breath at a time.',
+        'You are not behind. You are not failing. You are simply a human doing their best in a noisy world.'
+      ],
+      lonely: [
+        'Even when the room feels empty, you are still held in more hearts than you know. You have never truly been alone in this world.',
+        'Some people think of you more often than they manage to say out loud. You matter in quiet ways you cannot see yet.',
+        'The version of you that feels lonely is still worthy of every hug, every soft word, every bit of love.',
+        'One day, you will look back at this lonely version of you with so much tenderness and pride.'
+      ],
+      proud: [
+        'Please pause here for a second and really feel it: you have come such a long way. Future-you is already thankful for you.',
+        'You are allowed to be proud of yourself for things that seem small to other people.',
+        'The way you keep going, even after hard days, is one of the bravest things about you.',
+        'Some parts of you that once hurt so much are slowly healing because you kept choosing yourself.'
+      ]
+    };
+
+    var lastMoodIndex = {};
+
+    function pickMoodLine(key) {
+      var arr = moods[key];
+      if (!arr || !arr.length) return '';
+      if (arr.length === 1) return arr[0];
+      var prev = typeof lastMoodIndex[key] === 'number' ? lastMoodIndex[key] : -1;
+      var idx;
+      do {
+        idx = Math.floor(Math.random() * arr.length);
+      } while (idx === prev && arr.length > 1);
+      lastMoodIndex[key] = idx;
+      return arr[idx];
+    }
+
+    var buttons = moodWrap.querySelectorAll('.mood-btn');
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mood = btn.getAttribute('data-mood');
+        if (moods[mood]) {
+          moodMessageEl.textContent = pickMoodLine(mood);
+        }
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+  }
+
+  function renderMemories() {
+    if (!memoryList) return;
+    memoryList.innerHTML = '';
+    memories.forEach(function (item, index) {
+      var li = document.createElement('li');
+      li.className = 'memory-item';
+      var label = item.date ? (item.date + ' — ' + item.text) : item.text;
+      li.textContent = label;
+      li.setAttribute('data-index', String(index));
+      memoryList.appendChild(li);
+    });
+  }
+
+  function loadMemories() {
+    try {
+      var raw = localStorage.getItem('sunflower_memories');
+      if (!raw) {
+        memories = [];
+        return;
+      }
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        memories = parsed.map(function (x) {
+          if (typeof x === 'string') {
+            return { text: x, date: '' };
+          }
+          if (x && typeof x.text === 'string') {
+            return { text: x.text, date: typeof x.date === 'string' ? x.date : '' };
+          }
+          return null;
+        }).filter(function (x) { return x && x.text.trim().length; });
+      } else {
+        memories = [];
+      }
+    } catch (e) {
+      memories = [];
+    }
+    renderMemories();
+  }
+
+  function saveMemories() {
+    try {
+      localStorage.setItem('sunflower_memories', JSON.stringify(memories));
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  function showRandomMemory() {
+    if (!memoryRandom || !memoryRandomText || !memoryRandomDate) return;
+    if (!memories.length) {
+      memoryRandomText.textContent = 'Your jar is still empty. You can add a tiny good thing whenever you feel ready.';
+      memoryRandomDate.textContent = '';
+    } else {
+      var pick = memories[Math.floor(Math.random() * memories.length)];
+      memoryRandomText.textContent = pick.text;
+      memoryRandomDate.textContent = pick.date || '';
+    }
+    memoryRandom.classList.add('visible');
+  }
+
+  if (memoryForm && memoryInput && memoryList) {
+    loadMemories();
+    memoryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = memoryInput.value.trim();
+      if (!text) return;
+      var now = new Date();
+      var dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+      memories.unshift({ text: text, date: dateStr });
+      if (memories.length > 50) memories.length = 50;
+      memoryInput.value = '';
+      saveMemories();
+      renderMemories();
+    });
+  }
+
+  if (memoryJarVisual) {
+    var triggerRandom = function () {
+      showRandomMemory();
+      memoryJarVisual.classList.add('active');
+      setTimeout(function () {
+        memoryJarVisual.classList.remove('active');
+      }, 600);
+    };
+    memoryJarVisual.addEventListener('click', triggerRandom);
+    memoryJarVisual.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerRandom();
+      }
+    });
+  }
+
+  if (copySunshineBtn) {
+    copySunshineBtn.addEventListener('click', function () {
+      var target = letterPaper || letter;
+      var text = target ? target.innerText.trim() : document.body.innerText.trim();
+      function onDone() {
+        var original = copySunshineBtn.textContent;
+        copySunshineBtn.textContent = 'Copied to clipboard';
+        copySunshineBtn.disabled = true;
+        setTimeout(function () {
+          copySunshineBtn.textContent = original;
+          copySunshineBtn.disabled = false;
+        }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onDone).catch(function () {
+          window.prompt('Copy this text:', text);
+        });
+      } else {
+        window.prompt('Copy this text:', text);
+      }
     });
   }
 
